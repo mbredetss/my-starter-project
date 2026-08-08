@@ -1,15 +1,5 @@
 import dotenv from 'dotenv';
 import server from './server/index.js';
-import process from 'process';
-import path from 'path';
-
-if (process.env.NODE_ENV === 'test') {
-  dotenv.config({
-    path: path.resolve(process.cwd(), '.test.env'),
-  });
-} else {
-  dotenv.config();
-}
 
 const host = process.env.NODE_ENV !== 'production' ? 'localhost' : '0.0.0.0';
 const port = process.env.PORT;
